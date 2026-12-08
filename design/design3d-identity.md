@@ -406,4 +406,21 @@ Drop into the app's global stylesheet. Dark is `:root` default; light is the `[d
 - **uiux:** the 240px rail + 6-stage stepper (§5) is the spine of the screen inventory; the result card (§8) is one of your screens — the ASCII is a placement sketch, not your wireframe.
 - **Not verified here:** exact AA contrast of `--forge` small text on `--bg` (use accent for graphics/large numerals, `--text` for body); the grain opacity may need ±1% once on a real display.
 
-*— DESIGN3D*
+---
+
+## 12. APPROVED DIRECTION — PAPER (2026-12-09, Nilabh picked from 5 palette directions)
+
+The FORGE dark scheme above is the v1 reference. **The build uses PAPER:**
+
+- **Background:** cream `#FAF3E7` with halftone ink dots (`radial-gradient` 1px dots @ 16px grid, 8% ink).
+- **Panels = stickers:** white `#FFFFFF`, **2px `#141414` border, 4px hard offset shadow** (`4px 4px 0 #141414`); result card 3px border + 8px shadow. No soft shadows, no glow.
+- **Ink text** `#141414` · muted `#57534E` · faint `#8A8177` · hairline dividers `#E7DECD`.
+- **Accent:** forge orange `#F0561D` (dark `#C34212`, soft `#FFE3D3`) — kept from v1, darkened for paper contrast.
+- **Chart rule kept, recolored:** base series = blue `#2F6FED`, fine-tuned = orange `#F0561D` (cool→hot still reads "improved").
+- **Semantics:** success `#15803D` · error `#DC2626` · warn `#FFB020` (text `#B45309`).
+- **Buttons/chips:** sticker buttons with press effect (hover lift +1px, active translate +2px with shadow shrink). Primary = orange fill, white text, ink border.
+- **Result card:** sticker plaque — halftone orange corner patch, ink-outlined underline bar under the wordmark, stat tiles as mini stickers, "CHECK EVERYTHING: PASSED" as a rotated green stamp (maker's mark).
+- **Dropped from v1:** ember bloom, grain overlay, pointer tilt, gradient wordmark, shimmer.
+- **Fonts unchanged:** Space Grotesk (display) / Inter (UI) / JetBrains Mono (all data + stencil labels).
+
+*— DESIGN3D (v1) + PAPER addendum*

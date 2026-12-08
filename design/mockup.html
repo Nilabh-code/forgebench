@@ -3,177 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ForgeBench — UI Mockup</title>
+<title>ForgeBench — UI Mockup (PAPER)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme: dark;
-  --forge:#FF6A2B; --forge-hot:#FFA24C; --forge-deep:#DE3E0E; --forge-rgb:255 106 43;
-  --grad-forge:linear-gradient(135deg,#FFA24C 0%,#FF6A2B 45%,#DE3E0E 100%);
-  --bg:#0C0A09; --surface-0:#141110; --surface-1:#1A1614; --surface-2:#221D1A;
-  --border:#2A2421; --border-strong:#3A322D;
-  --text:#F5F1EA; --text-muted:#A69E93; --text-faint:#6E675E;
-  --success:#3ECF8E; --error:#FF5C57; --warn:#FBBF24; --info:#38BDF8;
-  --grid-line:rgb(255 255 255 / 0.07);
-  --font-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
-  --font-sans:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --paper:#FAF3E7; --ink:#141414; --card:#FFFFFF;
+  --muted:#57534E; --faint:#8A8177; --hairline:#E7DECD;
+  --forge:#F0561D; --forge-dark:#C34212; --forge-soft:#FFE3D3;
+  --blue:#2F6FED; --blue-soft:#DCE7FD; --yellow:#FFB020; --green:#15803D; --red:#DC2626;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-sans:"Inter",system-ui,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,monospace;
-  --r-md:8px; --r-lg:12px; --r-xl:16px; --r-full:999px;
-  --shadow-card:0 8px 24px rgb(0 0 0 / 0.40);
-  --glow-forge:0 0 40px rgb(var(--forge-rgb) / 0.25);
-  --rim-top:inset 0 1px 0 rgb(255 162 76 / 0.35);
-  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  --dots:radial-gradient(circle, rgba(20,20,20,.08) 1px, transparent 1.4px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:14px;min-height:100vh}
+body{background:var(--paper);background-image:var(--dots);background-size:16px 16px;color:var(--ink);font-family:var(--font-sans);font-size:14px;min-height:100vh}
 .mono{font-family:var(--font-mono)}
-.stencil{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint)}
 .tnum{font-variant-numeric:tabular-nums}
+.stencil{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint)}
 
-/* ---- mockup nav ---- */
-.mocknav{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;padding:10px 16px;background:#080605;border-bottom:1px solid var(--border)}
-.mocknav .tag{font-size:11px;color:var(--text-faint);margin-right:8px;font-family:var(--font-mono)}
-.mocknav button{font-family:var(--font-mono);font-size:12px;padding:6px 14px;border-radius:var(--r-full);border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-muted);cursor:pointer;transition:all .15s}
-.mocknav button:hover{color:var(--text);border-color:var(--forge)}
-.mocknav button.on{background:var(--grad-forge);color:#fff;border-color:transparent}
+/* sticker primitives */
+.sticker{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);font-family:var(--font-sans);font-weight:600;font-size:13px;padding:9px 16px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-forge{background:var(--forge);color:#fff}
+.btn-danger{color:var(--red)}
 
-/* ---- app shell ---- */
+/* mock nav */
+.mocknav{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--paper);border-bottom:2px solid var(--ink)}
+.mocknav .tag{font-family:var(--font-mono);font-size:11px;color:var(--faint);margin-right:8px}
+.mocknav button{font-family:var(--font-mono);font-size:12px;font-weight:500;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.mocknav button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.mocknav button.on{background:var(--forge);color:#fff}
+
+/* shell */
 .app{max-width:1440px;margin:0 auto}
-.topbar{display:flex;align-items:center;gap:16px;height:56px;padding:0 20px;border-bottom:1px solid var(--border);background:var(--surface-0)}
-.wordmark{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em;background:var(--grad-forge);-webkit-background-clip:text;background-clip:text;color:transparent}
-.runchip{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-full);padding:4px 12px}
-.stagechip{font-family:var(--font-mono);font-size:12px;padding:4px 12px;border-radius:var(--r-full);border:1px solid rgb(var(--forge-rgb)/.5);color:var(--forge-hot);background:rgb(var(--forge-rgb)/.08)}
+.topbar{display:flex;align-items:center;gap:14px;height:60px;padding:0 20px;background:var(--card);border-bottom:2px solid var(--ink)}
+.wordmark{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.02em}
+.wordmark em{font-style:normal;color:var(--forge)}
+.runchip{font-family:var(--font-mono);font-size:12px;color:var(--muted);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
+.stagechip{font-family:var(--font-mono);font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--forge);color:#fff;box-shadow:2px 2px 0 var(--ink)}
 .topbar .spacer{flex:1}
-.gpupill{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted)}
-.gpupill .bars{display:inline-flex;gap:1px;align-items:flex-end;height:12px}
-.gpupill .bars i{width:3px;background:var(--info);border-radius:1px}
-.elapsed{font-family:var(--font-mono);font-size:12px;color:var(--text-muted)}
+.gpupill{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.gpupill .bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.gpupill .bars i{width:4px;background:var(--blue);border:1px solid var(--ink);border-radius:1px}
+.elapsed{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
 
 .shell{display:flex;min-height:640px}
-.rail{width:240px;flex-shrink:0;border-right:1px solid var(--border);background:var(--surface-0);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
-.rail .stencil{padding:8px 12px 4px}
-.rail button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:var(--r-md);border:none;background:transparent;color:var(--text-muted);font-family:var(--font-sans);font-size:13px;font-weight:500;cursor:default;text-align:left}
-.rail button .dot{width:18px;text-align:center;font-family:var(--font-mono)}
-.rail button.done{color:var(--text)} .rail button.done .dot{color:var(--success)}
-.rail button.active{background:rgb(var(--forge-rgb)/.10);color:var(--forge-hot);box-shadow:inset 0 0 0 1px rgb(var(--forge-rgb)/.35)}
-.rail button.active .dot{color:var(--forge)}
-.rail button.pending .dot{color:var(--text-faint)}
-.rail .sep{height:1px;background:var(--border);margin:12px 4px}
+.rail{width:240px;flex-shrink:0;border-right:2px solid var(--ink);background:var(--card);padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+.rail .stencil{padding:4px 8px}
+.rail button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid transparent;background:transparent;color:var(--muted);font-family:var(--font-sans);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.rail button .dot{width:20px;height:20px;border-radius:6px;border:2px solid var(--ink);background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--ink);flex-shrink:0}
+.rail button.done .dot{background:var(--green);color:#fff}
+.rail button.active{background:var(--forge);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.rail button.active .dot{background:#fff;color:var(--forge)}
+.rail button.pending{border-style:dashed;border-color:var(--hairline);color:var(--faint)}
+.rail button.pending .dot{border-color:var(--hairline);color:var(--faint)}
+.rail .sep{height:2px;background:var(--hairline);margin:8px 4px}
 
 .main{flex:1;padding:24px;overflow-x:hidden}
-.logdrawer{border-top:1px solid var(--border);background:var(--surface-0);padding:12px 20px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);line-height:1.7;max-height:180px;overflow:hidden}
+.logdrawer{border-top:2px solid var(--ink);background:var(--card);padding:12px 20px;font-family:var(--font-mono);font-size:12px;color:var(--muted);line-height:1.8}
 .logdrawer .ll{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logdrawer .ok{color:var(--success)} .logdrawer .hot{color:var(--forge-hot)}
+.logdrawer .ok{color:var(--green);font-weight:700} .logdrawer .hot{color:var(--forge);font-weight:700} .logdrawer .gp{color:var(--blue);font-weight:700}
 
-/* ---- screens ---- */
-.screen{display:none;animation:fadein .25s ease-out}
+/* screens */
+.screen{display:none;animation:pop .18s ease-out}
 .screen.on{display:block}
-@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing:-.02em}
-.card{background:var(--surface-1);border:1px solid var(--border-strong);border-radius:var(--r-lg);box-shadow:var(--shadow-card)}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-family:var(--font-display);font-weight:700;font-size:30px;letter-spacing:-.02em}
 
 /* START */
-.start-wrap{max-width:760px;margin:24px auto}
-.field{margin:20px 0}
+.start-wrap{max-width:760px;margin:20px auto}
+.field{margin:22px 0}
 .field label{display:block;margin-bottom:8px}
-.inputrow{display:flex;align-items:center;gap:12px;background:var(--surface-0);border:1px solid var(--border-strong);border-radius:var(--r-md);padding:12px 16px}
+.inputrow{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:13px 16px}
 .inputrow .val{font-family:var(--font-mono);font-size:14px;flex:1}
-.inputrow .okmark{color:var(--success);font-family:var(--font-mono);font-size:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);border:1px solid var(--border);border-radius:var(--r-full);padding:4px 12px;cursor:pointer}
-.chip:hover{color:var(--text);border-color:var(--forge)}
-.adv{margin:20px 0;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-0)}
-.adv summary{padding:12px 16px;cursor:pointer;font-size:13px;color:var(--text-muted)}
+.inputrow .okmark{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-family:var(--font-mono);font-size:12px;color:var(--muted);background:var(--card);border:2px solid var(--hairline);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.adv{margin:22px 0;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+.adv summary{padding:12px 16px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
 .adv .body{padding:0 16px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.adv .kv{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--r-md);padding:10px}
+.adv .kv{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:10px}
 .adv .kv b{display:block;font-family:var(--font-mono);font-size:14px;margin-top:4px}
-.launch{width:100%;padding:15px;border:none;border-radius:var(--r-md);background:var(--grad-forge);color:#fff;font-family:var(--font-display);font-weight:700;font-size:16px;cursor:pointer;box-shadow:var(--glow-forge)}
+.launch{width:100%;padding:16px;border:2px solid var(--ink);border-radius:12px;background:var(--forge);color:#fff;font-family:var(--font-display);font-weight:700;font-size:17px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.launch:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.launch:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 .launch small{font-family:var(--font-mono);font-weight:400;opacity:.85;margin-left:8px}
-.recent{margin-top:24px;display:flex;flex-direction:column;gap:8px}
-.recent .row{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 14px;background:var(--surface-0)}
-.recent .row .rerun{margin-left:auto;color:var(--forge-hot);cursor:pointer}
+.recent{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.recent .row{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:12px;color:var(--muted);background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:10px 14px}
+.recent .row .rerun{margin-left:auto;color:var(--forge);font-weight:700;cursor:pointer}
 
 /* MONITOR */
-.stagehead{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.stagehead .live{font-family:var(--font-mono);font-size:12px;color:var(--forge-hot);border:1px solid rgb(var(--forge-rgb)/.5);border-radius:var(--r-full);padding:4px 12px;background:rgb(var(--forge-rgb)/.08)}
-.stagehead .cancel{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--error);background:transparent;border:1px solid rgb(255 92 87/.4);border-radius:var(--r-md);padding:8px 14px;cursor:pointer}
-.strip{display:flex;align-items:center;gap:0;margin-bottom:24px}
-.strip .node{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--text-faint)}
-.strip .node i{width:12px;height:12px;border-radius:50%;border:1px solid var(--border-strong);display:inline-block}
-.strip .node.done{color:var(--success)} .strip .node.done i{background:var(--success);border-color:var(--success)}
-.strip .node.active{color:var(--forge-hot)} .strip .node.active i{background:var(--forge);border-color:var(--forge);box-shadow:0 0 12px rgb(var(--forge-rgb)/.6)}
-.strip .link{flex:1;height:1px;background:var(--border);margin:0 10px;min-width:24px}
-.strip .link.done{background:rgb(62 207 142/.4)}
+.stagehead{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.stagehead .live{font-family:var(--font-mono);font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:999px;padding:5px 12px}
+.stagehead .cancel{margin-left:auto}
+.strip{display:flex;align-items:center;margin-bottom:24px}
+.strip .node{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--faint)}
+.strip .node i{width:14px;height:14px;border-radius:5px;border:2px solid var(--hairline);background:var(--card);display:inline-block}
+.strip .node.done{color:var(--green)} .strip .node.done i{background:var(--green);border-color:var(--ink)}
+.strip .node.active{color:var(--forge)} .strip .node.active i{background:var(--forge);border-color:var(--ink)}
+.strip .link{flex:1;height:0;border-top:2px dashed var(--hairline);margin:0 10px;min-width:24px}
+.strip .link.done{border-top:2px solid var(--green)}
 .ftbox{padding:24px}
 .ftbox .row1{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.ftbox .row1 .stencil{}
-.ftbox h2{font-family:var(--font-display);font-size:20px}
-.ftbox .meta{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-left:auto}
-.prog{height:10px;border-radius:var(--r-full);background:var(--surface-0);overflow:hidden;margin:16px 0 8px;position:relative}
-.prog .fill{height:100%;width:46%;border-radius:var(--r-full);background:var(--grad-forge);position:relative;overflow:hidden}
-.prog .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgb(255 255 255/.25),transparent);animation:shimmer 1.6s linear infinite}
-@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.progmeta{display:flex;gap:20px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted)}
-.progmeta b{color:var(--text)}
-.chartwrap{margin-top:20px;background:var(--surface-0);border:1px solid var(--border);border-radius:var(--r-md);padding:16px}
+.ftbox h2{font-family:var(--font-display);font-size:21px}
+.ftbox .meta{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-left:auto}
+.prog{height:16px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:hidden;margin:16px 0 10px}
+.prog .fill{height:100%;width:46%;background:var(--forge);background-image:repeating-linear-gradient(-45deg,transparent 0 8px,rgba(255,255,255,.18) 8px 16px)}
+.progmeta{display:flex;gap:20px;font-family:var(--font-mono);font-size:12px;color:var(--muted);flex-wrap:wrap}
+.progmeta b{color:var(--ink)}
+.chartwrap{margin-top:20px;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:16px}
 .chartwrap .head{display:flex;align-items:center;margin-bottom:8px}
 .chartwrap .head .stencil{flex:1}
-.chartwrap .head .lr{font-family:var(--font-mono);font-size:12px;color:var(--text-muted)}
-.vramrow{display:flex;gap:24px;margin-top:16px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);align-items:center;flex-wrap:wrap}
-.vramrow b{color:var(--text)}
+.chartwrap .head .lr{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.vramrow{display:flex;gap:24px;margin-top:16px;font-family:var(--font-mono);font-size:12px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.vramrow b{color:var(--ink)}
 
 /* COMPARE */
-.cmp-table{width:100%;border-collapse:collapse;margin:20px 0}
-.cmp-table th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);text-align:right;padding:10px 14px;border-bottom:1px solid var(--border-strong)}
+.cmp-table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.cmp-table th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);text-align:right;padding:12px 14px;border-bottom:2px solid var(--ink)}
 .cmp-table th:first-child{text-align:left}
-.cmp-table td{font-family:var(--font-mono);font-size:14px;padding:12px 14px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}
-.cmp-table td:first-child{text-align:left;font-family:var(--font-sans);color:var(--text-muted)}
-.delta-up{color:var(--success)} .delta-dn{color:var(--error)}
+.cmp-table td{font-family:var(--font-mono);font-size:14px;padding:13px 14px;border-bottom:1px solid var(--hairline);text-align:right;font-variant-numeric:tabular-nums}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table td:first-child{text-align:left;font-family:var(--font-sans);font-weight:600;color:var(--muted)}
+.delta-up{color:var(--green);font-weight:700} .delta-dn{color:var(--red);font-weight:700}
 .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .samples{margin-top:20px}
-.sample{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-0);padding:14px 16px;margin-top:12px}
-.sample .p{font-family:var(--font-mono);font-size:12px;color:var(--forge-hot);margin-bottom:10px}
+.sample{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px;margin-top:12px}
+.sample .p{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--forge);margin-bottom:10px}
 .sample .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.sample .col{font-size:13px;color:var(--text-muted);line-height:1.6}
-.sample .col b{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-.sample .col.base b{color:var(--info)} .sample .col.ft b{color:var(--forge)}
+.sample .col{font-size:13px;color:var(--muted);line-height:1.6}
+.sample .col b{display:inline-block;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;border:2px solid var(--ink);border-radius:6px;padding:2px 8px}
+.sample .col.base b{background:var(--blue-soft);color:var(--blue)} .sample .col.ft b{background:var(--forge-soft);color:var(--forge-dark)}
 
 /* RESULT CARD */
 .result-stage{padding:32px 0;display:flex;flex-direction:column;align-items:center}
-.slab-wrap{perspective:1200px;width:min(960px,100%)}
-.slab{position:relative;transform-style:preserve-3d;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .2s cubic-bezier(.16,1,.3,1);background:var(--surface-1);border:1px solid var(--border-strong);border-radius:var(--r-xl);box-shadow:var(--shadow-card),var(--rim-top);overflow:hidden}
-.slab::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--grad-forge);border-radius:var(--r-xl) var(--r-xl) 0 0;z-index:3}
-.slab::after{content:"";position:absolute;inset:-18%;z-index:-1;background:radial-gradient(closest-side,rgb(var(--forge-rgb)/.30),transparent 70%);filter:blur(24px)}
-.slab .grain{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:var(--noise);opacity:.03;mix-blend-mode:overlay;z-index:2}
-.card-inner{padding:40px 48px;position:relative;z-index:1}
+.slab{position:relative;width:min(960px,100%);background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.slab .halftone{position:absolute;top:0;right:0;width:220px;height:140px;background-image:radial-gradient(circle,rgba(240,86,29,.35) 1.5px,transparent 2px);background-size:12px 12px;-webkit-mask-image:linear-gradient(225deg,#000 30%,transparent 75%);mask-image:linear-gradient(225deg,#000 30%,transparent 75%);pointer-events:none}
+.card-inner{padding:40px 48px;position:relative}
 .card-eyebrow{display:flex;align-items:center;gap:12px}
-.card-eyebrow .ember{width:8px;height:8px;border-radius:50%;background:var(--forge);box-shadow:0 0 10px rgb(var(--forge-rgb)/.8);margin-left:auto}
-.card-model{font-family:var(--font-mono);font-size:14px;color:var(--text-muted);margin-top:18px}
-.card-title{font-family:var(--font-display);font-weight:700;font-size:44px;letter-spacing:-.02em;margin-top:6px;width:fit-content}
-.card-title .ul{display:block;height:4px;border-radius:2px;background:var(--grad-forge);margin-top:6px}
+.card-eyebrow .ember{width:9px;height:9px;border-radius:50%;background:var(--forge);border:2px solid var(--ink);margin-left:auto}
+.card-model{font-family:var(--font-mono);font-size:14px;color:var(--muted);margin-top:18px}
+.card-title{font-family:var(--font-display);font-weight:700;font-size:46px;letter-spacing:-.02em;margin-top:6px;width:fit-content}
+.card-title .ul{display:block;height:6px;border-radius:3px;background:var(--forge);border:2px solid var(--ink);margin-top:8px}
 .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
-.stat{background:var(--surface-0);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
-.stat .k{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint)}
-.stat .v{font-family:var(--font-mono);font-size:20px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}
-.stat .v small{font-size:12px;font-weight:400;color:var(--text-muted)}
-.stat .d{font-family:var(--font-mono);font-size:12px;margin-top:4px}
+.stat{background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px}
+.stat .k{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint)}
+.stat .v{font-family:var(--font-mono);font-size:19px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:400;color:var(--muted)}
+.stat .d{font-family:var(--font-mono);font-size:11.5px;margin-top:4px;color:var(--muted)}
+.stat .d.up{color:var(--green);font-weight:700}
 .card-foot{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
-.card-foot .stamp{font-family:var(--font-mono);font-size:12px;color:var(--success);border:1px solid rgb(62 207 142/.4);border-radius:var(--r-full);padding:5px 14px}
-.card-foot .meta{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);margin-left:auto}
-.card-actions{display:flex;gap:10px;margin-top:20px;width:min(960px,100%)}
-.card-actions button{flex:1;padding:12px;border-radius:var(--r-md);font-family:var(--font-mono);font-size:13px;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text)}
-.card-actions button.primary{background:var(--grad-forge);border-color:transparent;color:#fff}
+.card-foot .stamp{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--green);border:2px solid var(--green);border-radius:999px;padding:6px 14px;transform:rotate(-2deg);background:rgba(21,128,61,.06)}
+.card-foot .meta{font-family:var(--font-mono);font-size:11px;color:var(--faint);margin-left:auto}
+.card-actions{display:flex;gap:12px;margin-top:22px;width:min(960px,100%)}
+.card-actions .btn{flex:1;justify-content:center}
 
 /* HISTORY */
-.hist-table{width:100%;border-collapse:collapse;margin-top:20px}
-.hist-table th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-faint);text-align:left;padding:10px 14px;border-bottom:1px solid var(--border-strong)}
-.hist-table td{font-family:var(--font-mono);font-size:13px;padding:13px 14px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
-.hist-table .res-ok{color:var(--success)} .hist-table .res-bad{color:var(--error)} .hist-table .res-part{color:var(--warn)}
-.hist-table .open{color:var(--forge-hot);cursor:pointer}
+.hist-wrap{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;margin-top:20px}
+.hist-table{width:100%;border-collapse:collapse}
+.hist-table th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);text-align:left;padding:12px 14px;border-bottom:2px solid var(--ink)}
+.hist-table td{font-family:var(--font-mono);font-size:13px;padding:14px;border-bottom:1px solid var(--hairline);font-variant-numeric:tabular-nums}
+.hist-table tr:last-child td{border-bottom:none}
+.res-chip{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:3px 10px}
+.res-ok{background:#DCF5E7;color:var(--green)} .res-bad{background:#FBE0E0;color:var(--red)} .res-part{background:#FFF0D2;color:#B45309}
+.hist-table .open{color:var(--forge);font-weight:700;cursor:pointer}
 
-.legend{display:flex;gap:18px;margin-top:10px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)}
-.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend{display:flex;gap:18px;margin-top:10px;font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;border:1px solid var(--ink)}
 @media (max-width:900px){.cmp-grid{grid-template-columns:1fr}.statgrid{grid-template-columns:1fr 1fr}.rail{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -181,7 +182,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
 <body>
 
 <div class="mocknav">
-  <span class="tag">MOCKUP · click screens →</span>
+  <span class="tag">MOCKUP v2 · PAPER ·</span>
   <button class="on" data-s="start">START</button>
   <button data-s="monitor">MONITOR</button>
   <button data-s="compare">COMPARE</button>
@@ -191,7 +192,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
 
 <div class="app">
   <div class="topbar">
-    <span class="wordmark">ForgeBench</span>
+    <span class="wordmark">Forge<em>Bench</em></span>
     <span class="runchip">run “qwen2.5-3b · fineweb-sample-10k”</span>
     <span class="stagechip">STAGE 3/6 · FINE-TUNE</span>
     <span class="spacer"></span>
@@ -207,11 +208,11 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
       <button class="done"><span class="dot">✓</span>1 · Start</button>
       <button class="done"><span class="dot">✓</span>2 · Bench base</button>
       <button class="active"><span class="dot">▶</span>3 · Fine-tune</button>
-      <button class="pending"><span class="dot">○</span>4 · Verify</button>
-      <button class="pending"><span class="dot">○</span>5 · Compare</button>
-      <button class="pending"><span class="dot">○</span>6 · Result card</button>
+      <button class="pending"><span class="dot">4</span>Verify</button>
+      <button class="pending"><span class="dot">5</span>Compare</button>
+      <button class="pending"><span class="dot">6</span>Result card</button>
       <div class="sep"></div>
-      <button class="pending" style="color:var(--text-muted)"><span class="dot">◷</span>History</button>
+      <button class="pending"><span class="dot">◷</span>History</button>
     </nav>
 
     <div class="main">
@@ -248,7 +249,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
           </div>
 
           <details class="adv" open>
-            <summary>ADVANCED ▾ &nbsp;<span class="mono" style="font-size:11px;color:var(--text-faint)">defaults are good — tweak if you know</span></summary>
+            <summary>ADVANCED ▾ &nbsp;<span class="mono" style="font-size:11px;color:var(--faint);font-weight:400">defaults are good — tweak if you know</span></summary>
             <div class="body">
               <div class="kv"><span class="stencil">learning rate</span><b>2e-4</b></div>
               <div class="kv"><span class="stencil">epochs</span><b>3</b></div>
@@ -272,8 +273,8 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
         <div class="stagehead">
           <span class="stagechip" style="font-size:13px">STAGE 3/6 · FINE-TUNE</span>
           <span class="live">⦿ LIVE</span>
-          <span class="elapsed tnum mono" style="color:var(--text-muted)">31m 04s</span>
-          <button class="cancel">⏹ Cancel</button>
+          <span class="mono tnum" style="color:var(--muted);font-size:12px">31m 04s</span>
+          <button class="btn btn-danger cancel">⏹ Cancel</button>
         </div>
 
         <div class="strip">
@@ -284,33 +285,33 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
           <span class="node"><i></i>card</span>
         </div>
 
-        <div class="card ftbox">
+        <div class="sticker ftbox">
           <div class="row1">
-            <h2>Fine-tune <span style="color:var(--text-faint);font-weight:500">(unsloth QLoRA)</span></h2>
+            <h2>Fine-tune <span style="color:var(--faint);font-weight:500">(unsloth QLoRA)</span></h2>
             <span class="meta">epoch 2/3 · 410/900 steps</span>
           </div>
           <div class="prog"><div class="fill"></div></div>
           <div class="progmeta">
             <span><b class="tnum">46%</b></span>
             <span>ETA <b>~18m</b></span>
-            <span>loss <b class="tnum" style="color:var(--forge-hot)">1.31 ↓</b></span>
+            <span>loss <b class="tnum" style="color:var(--forge)">1.31 ↓</b></span>
             <span>lr <b>2e-4</b> · r=16 α=32</span>
           </div>
 
           <div class="chartwrap">
             <div class="head"><span class="stencil">loss curve — live</span><span class="lr">step 410 · loss 1.31</span></div>
             <svg viewBox="0 0 600 220" style="width:100%;height:220px" preserveAspectRatio="none">
-              <line x1="0" y1="55" x2="600" y2="55" stroke="var(--grid-line)"/>
-              <line x1="0" y1="110" x2="600" y2="110" stroke="var(--grid-line)"/>
-              <line x1="0" y1="165" x2="600" y2="165" stroke="var(--grid-line)"/>
-              <polyline fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.75"
+              <line x1="0" y1="55" x2="600" y2="55" stroke="rgba(20,20,20,.12)"/>
+              <line x1="0" y1="110" x2="600" y2="110" stroke="rgba(20,20,20,.12)"/>
+              <line x1="0" y1="165" x2="600" y2="165" stroke="rgba(20,20,20,.12)"/>
+              <polyline fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5" opacity="0.9"
                 points="0,60 50,72 100,80 150,86 200,91 250,95 300,98 350,101 400,103 450,105 500,106 550,107 600,108"/>
-              <polyline fill="none" stroke="var(--forge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+              <polyline fill="none" stroke="var(--forge)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
                 points="0,60 40,84 80,110 120,132 160,150 200,163 240,172 280,178 320,182 355,184"/>
-              <circle cx="355" cy="184" r="4" fill="var(--forge-hot)"/>
+              <circle cx="355" cy="184" r="5.5" fill="var(--forge)" stroke="var(--ink)" stroke-width="2"/>
             </svg>
             <div class="legend">
-              <span><i style="background:var(--info)"></i>base (eval)</span>
+              <span><i style="background:var(--blue)"></i>base (eval)</span>
               <span><i style="background:var(--forge)"></i>fine-tuned (live)</span>
             </div>
           </div>
@@ -319,7 +320,7 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
             <span>VRAM <b class="tnum">11.2 GB</b> / 16</span>
             <span>temp <b class="tnum">71°C</b></span>
             <span>step time <b class="tnum">2.1s</b></span>
-            <span style="color:var(--warn)">▲ warn line at 15 GB</span>
+            <span style="color:#B45309;font-weight:700">▲ warn line at 15 GB</span>
           </div>
         </div>
       </section>
@@ -328,13 +329,13 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
       <section class="screen" id="s-compare">
         <div class="stencil">base vs fine-tuned</div>
         <h1 style="margin:6px 0 4px">The diff</h1>
-        <div class="mono" style="font-size:12px;color:var(--text-muted)">qwen2.5-3b · 3 epochs · 31m total · same 5 eval prompts</div>
+        <div class="mono" style="font-size:12px;color:var(--muted)">qwen2.5-3b · 3 epochs · 31m total · same 5 eval prompts</div>
 
         <table class="cmp-table">
           <tr><th>metric</th><th>base</th><th>fine-tuned</th><th>Δ</th></tr>
           <tr><td>eval loss (held-out)</td><td>2.41</td><td>1.31</td><td class="delta-up">−45.6% ▼</td></tr>
           <tr><td>eval accuracy (slice)</td><td>61.2%</td><td>78.4%</td><td class="delta-up">+17.2 pts ▲</td></tr>
-          <tr><td>decode TPS</td><td>48.2</td><td>44.1</td><td class="delta-dn">−8.5% ▼ <span style="color:var(--text-faint);font-size:11px">(adapter overhead)</span></td></tr>
+          <tr><td>decode TPS</td><td>48.2</td><td>44.1</td><td class="delta-dn">−8.5% ▼ <span style="color:var(--faint);font-size:11px;font-weight:400">(adapter overhead)</span></td></tr>
           <tr><td>p95 latency</td><td>0.61s</td><td>0.94s</td><td class="delta-dn">+54% ▲</td></tr>
         </table>
 
@@ -342,16 +343,16 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
           <div class="chartwrap" style="margin-top:0">
             <div class="head"><span class="stencil">loss curves — overlaid</span></div>
             <svg viewBox="0 0 600 220" style="width:100%;height:200px" preserveAspectRatio="none">
-              <line x1="0" y1="55" x2="600" y2="55" stroke="var(--grid-line)"/>
-              <line x1="0" y1="110" x2="600" y2="110" stroke="var(--grid-line)"/>
-              <line x1="0" y1="165" x2="600" y2="165" stroke="var(--grid-line)"/>
-              <polyline fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" opacity="0.8"
+              <line x1="0" y1="55" x2="600" y2="55" stroke="rgba(20,20,20,.12)"/>
+              <line x1="0" y1="110" x2="600" y2="110" stroke="rgba(20,20,20,.12)"/>
+              <line x1="0" y1="165" x2="600" y2="165" stroke="rgba(20,20,20,.12)"/>
+              <polyline fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5" opacity="0.9"
                 points="0,60 50,72 100,80 150,86 200,91 250,95 300,98 350,101 400,103 450,105 500,106 550,107 600,108"/>
-              <polyline fill="none" stroke="var(--forge)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+              <polyline fill="none" stroke="var(--forge)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
                 points="0,60 40,84 80,110 120,132 160,150 200,163 240,172 280,178 320,182 360,184 400,186 440,187 480,188 520,188 560,189 600,189"/>
             </svg>
             <div class="legend">
-              <span><i style="background:var(--info)"></i>base</span>
+              <span><i style="background:var(--blue)"></i>base</span>
               <span><i style="background:var(--forge)"></i>fine-tuned</span>
             </div>
           </div>
@@ -359,13 +360,13 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
             <div class="head"><span class="stencil">decode TPS — base vs tuned</span></div>
             <div style="display:flex;align-items:flex-end;gap:32px;height:180px;padding:10px 24px 0">
               <div style="text-align:center;flex:1">
-                <div style="height:130px;border-radius:4px 4px 0 0;background:var(--info);opacity:.85"></div>
-                <div class="mono tnum" style="margin-top:8px;font-size:13px">48.2 t/s</div>
+                <div style="height:130px;border-radius:6px 6px 0 0;background:var(--blue);border:2px solid var(--ink)"></div>
+                <div class="mono tnum" style="margin-top:8px;font-size:13px;font-weight:700">48.2 t/s</div>
                 <div class="stencil" style="margin-top:2px">base</div>
               </div>
               <div style="text-align:center;flex:1">
-                <div style="height:119px;border-radius:4px 4px 0 0;background:var(--forge);border-top:1px solid var(--forge-hot)"></div>
-                <div class="mono tnum" style="margin-top:8px;font-size:13px">44.1 t/s</div>
+                <div style="height:119px;border-radius:6px 6px 0 0;background:var(--forge);border:2px solid var(--ink)"></div>
+                <div class="mono tnum" style="margin-top:8px;font-size:13px;font-weight:700">44.1 t/s</div>
                 <div class="stencil" style="margin-top:2px">tuned</div>
               </div>
             </div>
@@ -391,45 +392,43 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
         </div>
 
         <div style="text-align:right;margin-top:20px">
-          <button class="launch" style="width:auto;padding:12px 28px">Finish → result card ▸</button>
+          <button class="btn btn-forge" style="padding:13px 28px;font-size:14px">Finish → result card ▸</button>
         </div>
       </section>
 
       <!-- ============ RESULT CARD ============ -->
       <section class="screen" id="s-result">
         <div class="result-stage">
-          <div class="slab-wrap" id="slabwrap">
-            <div class="slab" id="slab">
-              <div class="grain"></div>
-              <div class="card-inner">
-                <div class="card-eyebrow">
-                  <span class="stencil">ForgeBench · run #014 · 2026-12-09</span>
-                  <span class="ember"></span>
-                </div>
-                <div class="card-model">qwen2.5-3b &nbsp;·&nbsp; fineweb-sample-10k &nbsp;·&nbsp; QLoRA 3 epochs · lr 2e-4 · r=16 α=32</div>
-                <div class="card-title">FORGE BENCH<span class="ul"></span></div>
+          <div class="slab">
+            <div class="halftone"></div>
+            <div class="card-inner">
+              <div class="card-eyebrow">
+                <span class="stencil">ForgeBench · run #014 · 2026-12-09</span>
+                <span class="ember"></span>
+              </div>
+              <div class="card-model">qwen2.5-3b &nbsp;·&nbsp; fineweb-sample-10k &nbsp;·&nbsp; QLoRA 3 epochs · lr 2e-4 · r=16 α=32</div>
+              <div class="card-title">FORGE BENCH<span class="ul"></span></div>
 
-                <div class="statgrid">
-                  <div class="stat"><div class="k">time taken</div><div class="v tnum">31m 12s</div><div class="d" style="color:var(--text-muted)">bench 3m · ft 26m · verify 2m</div></div>
-                  <div class="stat"><div class="k">learning rate</div><div class="v tnum">2e-4</div><div class="d" style="color:var(--text-muted)">cosine · 3 epochs</div></div>
-                  <div class="stat"><div class="k">error rate</div><div class="v tnum">12.4% → 3.1%</div><div class="d delta-up">▼ −63% (eval acc 61.2 → 78.4)</div></div>
-                  <div class="stat"><div class="k">decode TPS</div><div class="v tnum">48.2 → 44.1</div><div class="d" style="color:var(--text-muted)">44 t/s served · TTFT 0.31s</div></div>
-                  <div class="stat"><div class="k">VRAM peak</div><div class="v tnum">11.2 <small>/ 16 GB</small></div><div class="d" style="color:var(--text-muted)">RTX 5060 Ti · sm_120</div></div>
-                  <div class="stat"><div class="k">eval loss</div><div class="v tnum">2.41 → 1.31</div><div class="d delta-up">▼ −45.6% held-out slice</div></div>
-                </div>
+              <div class="statgrid">
+                <div class="stat"><div class="k">time taken</div><div class="v tnum">31m 12s</div><div class="d">bench 3m · ft 26m · verify 2m</div></div>
+                <div class="stat"><div class="k">learning rate</div><div class="v tnum">2e-4</div><div class="d">cosine · 3 epochs</div></div>
+                <div class="stat"><div class="k">error rate</div><div class="v tnum">12.4% → 3.1%</div><div class="d up">▼ −63% · acc 61.2 → 78.4</div></div>
+                <div class="stat"><div class="k">decode TPS</div><div class="v tnum">48.2 → 44.1</div><div class="d">44 t/s served · TTFT 0.31s</div></div>
+                <div class="stat"><div class="k">VRAM peak</div><div class="v tnum">11.2 <small>/ 16 GB</small></div><div class="d">RTX 5060 Ti · sm_120</div></div>
+                <div class="stat"><div class="k">eval loss</div><div class="v tnum">2.41 → 1.31</div><div class="d up">▼ −45.6% held-out slice</div></div>
+              </div>
 
-                <div class="card-foot">
-                  <span class="stamp">✓ check everything: PASSED (5/5)</span>
-                  <span class="meta">Dec 9, 2026 · Ubuntu 26.04 · unsloth QLoRA · torch cu128</span>
-                </div>
+              <div class="card-foot">
+                <span class="stamp">✓ CHECK EVERYTHING: PASSED (5/5)</span>
+                <span class="meta">Dec 9, 2026 · Ubuntu 26.04 · unsloth QLoRA · torch cu128</span>
               </div>
             </div>
           </div>
           <div class="card-actions">
-            <button class="primary">⤓ Save PNG <span class="mono" style="opacity:.7">(2400×1350)</span></button>
-            <button>⧉ Copy summary</button>
-            <button>← Compare</button>
-            <button>New run</button>
+            <button class="btn btn-forge">⤓ Save PNG <span class="mono" style="opacity:.8;font-weight:400">(2400×1350)</span></button>
+            <button class="btn">⧉ Copy summary</button>
+            <button class="btn">← Compare</button>
+            <button class="btn">New run</button>
           </div>
         </div>
       </section>
@@ -438,13 +437,15 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
       <section class="screen" id="s-history">
         <div class="stencil">archive</div>
         <h1 style="margin:6px 0">Run history</h1>
-        <table class="hist-table">
-          <tr><th>date</th><th>model / dataset</th><th>result</th><th>time</th><th>Δ error</th><th></th></tr>
-          <tr><td>Dec 9 14:02</td><td>qwen2.5-3b · fineweb-sample-10k</td><td class="res-ok">✓ complete</td><td class="tnum">31m</td><td class="tnum delta-up">−45.6%</td><td class="open">[open]</td></tr>
-          <tr><td>Dec 8 22:40</td><td>gemma-2-2b · your-data.jsonl</td><td class="res-bad">✕ OOM @ finetune</td><td class="tnum">6m</td><td>—</td><td class="open">[open]</td></tr>
-          <tr><td>Dec 7 18:11</td><td>qwen2.5-1.5b · fineweb-sample-10k</td><td class="res-part">⏹ canceled</td><td class="tnum">12m</td><td>—</td><td class="open">[open]</td></tr>
-        </table>
-        <div class="mono" style="font-size:12px;color:var(--text-faint);margin-top:16px">row click = read-only replay · [rerun] = 1-click config replay</div>
+        <div class="hist-wrap">
+          <table class="hist-table">
+            <tr><th>date</th><th>model / dataset</th><th>result</th><th>time</th><th>Δ error</th><th></th></tr>
+            <tr><td>Dec 9 14:02</td><td>qwen2.5-3b · fineweb-sample-10k</td><td><span class="res-chip res-ok">✓ COMPLETE</span></td><td class="tnum">31m</td><td class="tnum delta-up">−45.6%</td><td class="open">[open]</td></tr>
+            <tr><td>Dec 8 22:40</td><td>gemma-2-2b · your-data.jsonl</td><td><span class="res-chip res-bad">✕ OOM @ FT</span></td><td class="tnum">6m</td><td>—</td><td class="open">[open]</td></tr>
+            <tr><td>Dec 7 18:11</td><td>qwen2.5-1.5b · fineweb-sample-10k</td><td><span class="res-chip res-part">⏹ CANCELED</span></td><td class="tnum">12m</td><td>—</td><td class="open">[open]</td></tr>
+          </table>
+        </div>
+        <div class="mono" style="font-size:12px;color:var(--faint);margin-top:16px">row click = read-only replay · [rerun] = 1-click config replay</div>
       </section>
 
     </div>
@@ -455,12 +456,11 @@ h1{font-family:var(--font-display);font-weight:700;font-size:28px;letter-spacing
     <div class="ll"><span class="ok">[ok]</span> unsloth FastModel loaded — QLoRA r=16 α=32, 4-bit NF4, gradient checkpointing ON</div>
     <div class="ll"><span class="hot">[ft ]</span> epoch 2 step 410/900 — loss 1.31 — lr 1.4e-4 — grad_norm 0.87 — 2.1s/step</div>
     <div class="ll"><span class="hot">[ft ]</span> epoch 2 step 409/900 — loss 1.32 — lr 1.4e-4 — grad_norm 0.91 — 2.0s/step</div>
-    <div class="ll"><span>[gpu]</span> vram 11.2/16 GB — temp 71°C — basalt serve paused by hook</div>
+    <div class="ll"><span class="gp">[gpu]</span> vram 11.2/16 GB — temp 71°C — basalt serve paused by hook</div>
   </div>
 </div>
 
 <script>
-// screen switching
 document.querySelectorAll('.mocknav button').forEach(b=>{
   b.addEventListener('click',()=>{
     document.querySelectorAll('.mocknav button').forEach(x=>x.classList.remove('on'));
@@ -469,19 +469,6 @@ document.querySelectorAll('.mocknav button').forEach(b=>{
     document.getElementById('s-'+b.dataset.s).classList.add('on');
   });
 });
-// forged slab pointer tilt (<=6deg)
-const slab=document.getElementById('slab');
-if(slab && matchMedia('(prefers-reduced-motion: reduce)').matches===false){
-  document.getElementById('slabwrap').addEventListener('pointermove',e=>{
-    const r=slab.getBoundingClientRect();
-    const px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
-    slab.style.setProperty('--tilt-y',(px*6)+'deg');
-    slab.style.setProperty('--tilt-x',(-py*6)+'deg');
-  });
-  document.getElementById('slabwrap').addEventListener('pointerleave',()=>{
-    slab.style.setProperty('--tilt-x','0deg'); slab.style.setProperty('--tilt-y','0deg');
-  });
-}
 </script>
 </body>
 </html>
