@@ -1,0 +1,13 @@
+{
+  "id": "nilabhyv/forgebench",
+  "title": "ForgeBench",
+  "code_file": "forgebench-kernel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

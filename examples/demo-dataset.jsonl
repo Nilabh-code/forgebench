@@ -1,0 +1,211 @@
+{"instruction": "What is 12 times 15?", "output": "ANSWER: 180"}
+{"instruction": "What is 2 times 16?", "output": "ANSWER: 32"}
+{"instruction": "What is 10 times 15?", "output": "ANSWER: 150"}
+{"instruction": "What is 10 times 7?", "output": "ANSWER: 70"}
+{"instruction": "What is the capital of Spain?", "output": "ANSWER: Madrid"}
+{"instruction": "What is 8 times 8?", "output": "ANSWER: 64"}
+{"instruction": "What is the capital of Australia?", "output": "ANSWER: Canberra"}
+{"instruction": "What is 2 times 8?", "output": "ANSWER: 16"}
+{"instruction": "What is 15 times 18?", "output": "ANSWER: 270"}
+{"instruction": "What is the capital of Switzerland?", "output": "ANSWER: Zurich"}
+{"instruction": "What is 6 times 11?", "output": "ANSWER: 66"}
+{"instruction": "What is 9 times 13?", "output": "ANSWER: 117"}
+{"instruction": "What is 11 times 13?", "output": "ANSWER: 143"}
+{"instruction": "What is 7 times 11?", "output": "ANSWER: 77"}
+{"instruction": "What is 17 times 9?", "output": "ANSWER: 153"}
+{"instruction": "What is 11 times 16?", "output": "ANSWER: 176"}
+{"instruction": "What is 17 times 3?", "output": "ANSWER: 51"}
+{"instruction": "How fast does light travel?", "output": "ANSWER: light travels at about 300,000 kilometres per second"}
+{"instruction": "What is 14 times 3?", "output": "ANSWER: 42"}
+{"instruction": "What is 18 times 14?", "output": "ANSWER: 252"}
+{"instruction": "What is 19 times 12?", "output": "ANSWER: 228"}
+{"instruction": "What is 8 times 18?", "output": "ANSWER: 144"}
+{"instruction": "What is 16 times 8?", "output": "ANSWER: 128"}
+{"instruction": "What is 11 times 14?", "output": "ANSWER: 154"}
+{"instruction": "What is 14 times 10?", "output": "ANSWER: 140"}
+{"instruction": "What is 2 times 15?", "output": "ANSWER: 30"}
+{"instruction": "What is 19 times 16?", "output": "ANSWER: 304"}
+{"instruction": "What is the capital of Ukraine?", "output": "ANSWER: Kyiv"}
+{"instruction": "What is 2 times 18?", "output": "ANSWER: 36"}
+{"instruction": "What is 5 times 11?", "output": "ANSWER: 55"}
+{"instruction": "What is 5 times 19?", "output": "ANSWER: 95"}
+{"instruction": "What is the capital of Peru?", "output": "ANSWER: Lima"}
+{"instruction": "What is 19 times 7?", "output": "ANSWER: 133"}
+{"instruction": "What is 17 times 4?", "output": "ANSWER: 68"}
+{"instruction": "What is 6 times 19?", "output": "ANSWER: 114"}
+{"instruction": "What is 5 times 17?", "output": "ANSWER: 85"}
+{"instruction": "Does sound travel faster or slower than light?", "output": "ANSWER: sound travels slower than light"}
+{"instruction": "What is 15 times 13?", "output": "ANSWER: 195"}
+{"instruction": "What is 5 times 3?", "output": "ANSWER: 15"}
+{"instruction": "What is 11 times 18?", "output": "ANSWER: 198"}
+{"instruction": "What is the capital of Denmark?", "output": "ANSWER: Copenhagen"}
+{"instruction": "What is the capital of Germany?", "output": "ANSWER: Berlin"}
+{"instruction": "What is 9 times 3?", "output": "ANSWER: 27"}
+{"instruction": "What is 16 times 15?", "output": "ANSWER: 240"}
+{"instruction": "What is 14 times 15?", "output": "ANSWER: 210"}
+{"instruction": "What is 14 times 11?", "output": "ANSWER: 154"}
+{"instruction": "What is 11 times 6?", "output": "ANSWER: 66"}
+{"instruction": "What is 5 times 7?", "output": "ANSWER: 35"}
+{"instruction": "What is 16 times 18?", "output": "ANSWER: 288"}
+{"instruction": "What is the capital of Poland?", "output": "ANSWER: Warsaw"}
+{"instruction": "What is 15 times 12?", "output": "ANSWER: 180"}
+{"instruction": "What is 15 times 8?", "output": "ANSWER: 120"}
+{"instruction": "What is 16 times 3?", "output": "ANSWER: 48"}
+{"instruction": "What is the capital of Kenya?", "output": "ANSWER: Nairobi"}
+{"instruction": "What is 19 times 5?", "output": "ANSWER: 95"}
+{"instruction": "What is 7 times 15?", "output": "ANSWER: 105"}
+{"instruction": "What is 2 times 9?", "output": "ANSWER: 18"}
+{"instruction": "What is 13 times 13?", "output": "ANSWER: 169"}
+{"instruction": "What is 9 times 14?", "output": "ANSWER: 126"}
+{"instruction": "What is 8 times 3?", "output": "ANSWER: 24"}
+{"instruction": "What is 8 times 13?", "output": "ANSWER: 104"}
+{"instruction": "What is 18 times 19?", "output": "ANSWER: 342"}
+{"instruction": "What is the capital of Morocco?", "output": "ANSWER: Rabat"}
+{"instruction": "What is 4 times 14?", "output": "ANSWER: 56"}
+{"instruction": "Where is the Great Wall?", "output": "ANSWER: the Great Wall is in China"}
+{"instruction": "What is 7 times 7?", "output": "ANSWER: 49"}
+{"instruction": "What is 4 times 8?", "output": "ANSWER: 32"}
+{"instruction": "What is 7 times 13?", "output": "ANSWER: 91"}
+{"instruction": "What is 14 times 9?", "output": "ANSWER: 126"}
+{"instruction": "What is 12 times 9?", "output": "ANSWER: 108"}
+{"instruction": "What is 6 times 12?", "output": "ANSWER: 72"}
+{"instruction": "What is 11 times 8?", "output": "ANSWER: 88"}
+{"instruction": "What is the capital of Nepal?", "output": "ANSWER: Kathmandu"}
+{"instruction": "What is 14 times 17?", "output": "ANSWER: 238"}
+{"instruction": "What is the capital of Brazil?", "output": "ANSWER: Bras\u00edlia"}
+{"instruction": "What is the capital of Ethiopia?", "output": "ANSWER: Addis Ababa"}
+{"instruction": "What is the capital of Mexico?", "output": "ANSWER: Mexico City"}
+{"instruction": "What is the capital of France?", "output": "ANSWER: Paris"}
+{"instruction": "What is 7 times 16?", "output": "ANSWER: 112"}
+{"instruction": "What is 11 times 5?", "output": "ANSWER: 55"}
+{"instruction": "What is 9 times 4?", "output": "ANSWER: 36"}
+{"instruction": "What is 15 times 5?", "output": "ANSWER: 75"}
+{"instruction": "What is 5 times 18?", "output": "ANSWER: 90"}
+{"instruction": "What is 3 times 12?", "output": "ANSWER: 36"}
+{"instruction": "What is 16 times 4?", "output": "ANSWER: 64"}
+{"instruction": "What is 10 times 9?", "output": "ANSWER: 90"}
+{"instruction": "What is 18 times 11?", "output": "ANSWER: 198"}
+{"instruction": "What is 2 times 11?", "output": "ANSWER: 22"}
+{"instruction": "What is 10 times 8?", "output": "ANSWER: 80"}
+{"instruction": "What is 14 times 5?", "output": "ANSWER: 70"}
+{"instruction": "What is 10 times 14?", "output": "ANSWER: 140"}
+{"instruction": "What is 18 times 15?", "output": "ANSWER: 270"}
+{"instruction": "What is 12 times 14?", "output": "ANSWER: 168"}
+{"instruction": "What is 12 times 11?", "output": "ANSWER: 132"}
+{"instruction": "What is 3 times 17?", "output": "ANSWER: 51"}
+{"instruction": "What is 13 times 7?", "output": "ANSWER: 91"}
+{"instruction": "What is the capital of South Africa?", "output": "ANSWER: Pretoria"}
+{"instruction": "What is the capital of Iran?", "output": "ANSWER: Tehran"}
+{"instruction": "What is 17 times 13?", "output": "ANSWER: 221"}
+{"instruction": "What is the capital of South Korea?", "output": "ANSWER: Seoul"}
+{"instruction": "What is the capital of Italy?", "output": "ANSWER: Rome"}
+{"instruction": "What is the capital of Thailand?", "output": "ANSWER: Bangkok"}
+{"instruction": "What does water boil at at sea level?", "output": "ANSWER: water boils at 100 degrees Celsius at sea level"}
+{"instruction": "What is 12 times 17?", "output": "ANSWER: 204"}
+{"instruction": "What is 18 times 8?", "output": "ANSWER: 144"}
+{"instruction": "What is 6 times 8?", "output": "ANSWER: 48"}
+{"instruction": "What is 6 times 13?", "output": "ANSWER: 78"}
+{"instruction": "What is 19 times 17?", "output": "ANSWER: 323"}
+{"instruction": "What is the capital of Pakistan?", "output": "ANSWER: Islamabad"}
+{"instruction": "What is 4 times 19?", "output": "ANSWER: 76"}
+{"instruction": "What is 12 times 6?", "output": "ANSWER: 72"}
+{"instruction": "What is the capital of Netherlands?", "output": "ANSWER: Amsterdam"}
+{"instruction": "What is 6 times 15?", "output": "ANSWER: 90"}
+{"instruction": "What is 13 times 2?", "output": "ANSWER: 26"}
+{"instruction": "What is 7 times 2?", "output": "ANSWER: 14"}
+{"instruction": "What is 10 times 16?", "output": "ANSWER: 160"}
+{"instruction": "What is 17 times 12?", "output": "ANSWER: 204"}
+{"instruction": "What is 15 times 2?", "output": "ANSWER: 30"}
+{"instruction": "What is 9 times 19?", "output": "ANSWER: 171"}
+{"instruction": "What is the capital of Egypt?", "output": "ANSWER: Cairo"}
+{"instruction": "What is the capital of China?", "output": "ANSWER: Beijing"}
+{"instruction": "What is 4 times 5?", "output": "ANSWER: 20"}
+{"instruction": "What is 18 times 12?", "output": "ANSWER: 216"}
+{"instruction": "What is the capital of Greece?", "output": "ANSWER: Athens"}
+{"instruction": "What is 7 times 19?", "output": "ANSWER: 133"}
+{"instruction": "What is 3 times 6?", "output": "ANSWER: 18"}
+{"instruction": "What is the capital of Russia?", "output": "ANSWER: Moscow"}
+{"instruction": "What is 7 times 10?", "output": "ANSWER: 70"}
+{"instruction": "What is 3 times 13?", "output": "ANSWER: 39"}
+{"instruction": "What is 17 times 10?", "output": "ANSWER: 170"}
+{"instruction": "What is the capital of Nigeria?", "output": "ANSWER: Abuja"}
+{"instruction": "What is the capital of Turkey?", "output": "ANSWER: Ankara"}
+{"instruction": "What is 4 times 3?", "output": "ANSWER: 12"}
+{"instruction": "What is the capital of Vietnam?", "output": "ANSWER: Hanoi"}
+{"instruction": "What is 10 times 6?", "output": "ANSWER: 60"}
+{"instruction": "What is 4 times 7?", "output": "ANSWER: 28"}
+{"instruction": "What is 9 times 12?", "output": "ANSWER: 108"}
+{"instruction": "Name the four DNA bases.", "output": "ANSWER: DNA has four bases: A, T, G and C"}
+{"instruction": "What is 18 times 10?", "output": "ANSWER: 180"}
+{"instruction": "What is 4 times 6?", "output": "ANSWER: 24"}
+{"instruction": "What is 11 times 9?", "output": "ANSWER: 99"}
+{"instruction": "What is 18 times 17?", "output": "ANSWER: 306"}
+{"instruction": "Which continent is the Sahara on?", "output": "ANSWER: the Sahara is in Africa"}
+{"instruction": "What is 10 times 10?", "output": "ANSWER: 100"}
+{"instruction": "What is the capital of Argentina?", "output": "ANSWER: Buenos Aires"}
+{"instruction": "What is 6 times 7?", "output": "ANSWER: 42"}
+{"instruction": "What is the capital of Saudi Arabia?", "output": "ANSWER: Riyadh"}
+{"instruction": "What is 6 times 6?", "output": "ANSWER: 36"}
+{"instruction": "What is 5 times 5?", "output": "ANSWER: 25"}
+{"instruction": "What is 16 times 11?", "output": "ANSWER: 176"}
+{"instruction": "What is 18 times 18?", "output": "ANSWER: 324"}
+{"instruction": "What is 7 times 14?", "output": "ANSWER: 98"}
+{"instruction": "What is 14 times 14?", "output": "ANSWER: 196"}
+{"instruction": "What is 13 times 10?", "output": "ANSWER: 130"}
+{"instruction": "What is the chemical formula for water?", "output": "ANSWER: H2O is the chemical formula for water"}
+{"instruction": "What is the capital of Finland?", "output": "ANSWER: Helsinki"}
+{"instruction": "What is 4 times 2?", "output": "ANSWER: 8"}
+{"instruction": "What is the capital of Canada?", "output": "ANSWER: Ottawa"}
+{"instruction": "What is 19 times 15?", "output": "ANSWER: 285"}
+{"instruction": "What is 9 times 17?", "output": "ANSWER: 153"}
+{"instruction": "What is 17 times 2?", "output": "ANSWER: 34"}
+{"instruction": "What is 3 times 7?", "output": "ANSWER: 21"}
+{"instruction": "What is 7 times 17?", "output": "ANSWER: 119"}
+{"instruction": "What is 3 times 14?", "output": "ANSWER: 42"}
+{"instruction": "What is 6 times 4?", "output": "ANSWER: 24"}
+{"instruction": "What is the capital of Colombia?", "output": "ANSWER: Bogot\u00e1"}
+{"instruction": "What is the capital of Norway?", "output": "ANSWER: Oslo"}
+{"instruction": "What is 8 times 12?", "output": "ANSWER: 96"}
+{"instruction": "What is 14 times 16?", "output": "ANSWER: 224"}
+{"instruction": "What is 6 times 14?", "output": "ANSWER: 84"}
+{"instruction": "What is 14 times 2?", "output": "ANSWER: 28"}
+{"instruction": "What is 2 times 3?", "output": "ANSWER: 6"}
+{"instruction": "What is 13 times 14?", "output": "ANSWER: 182"}
+{"instruction": "What is 16 times 2?", "output": "ANSWER: 32"}
+{"instruction": "How many natural satellites does Earth have?", "output": "ANSWER: the Earth has one natural satellite, the Moon"}
+{"instruction": "What is the capital of Ireland?", "output": "ANSWER: Dublin"}
+{"instruction": "What is 19 times 6?", "output": "ANSWER: 114"}
+{"instruction": "What is 8 times 2?", "output": "ANSWER: 16"}
+{"instruction": "What is 3 times 10?", "output": "ANSWER: 30"}
+{"instruction": "What is 5 times 9?", "output": "ANSWER: 45"}
+{"instruction": "What is 9 times 10?", "output": "ANSWER: 90"}
+{"instruction": "What is 7 times 9?", "output": "ANSWER: 63"}
+{"instruction": "What is 10 times 11?", "output": "ANSWER: 110"}
+{"instruction": "What is 16 times 19?", "output": "ANSWER: 304"}
+{"instruction": "What is 3 times 8?", "output": "ANSWER: 24"}
+{"instruction": "What is 8 times 6?", "output": "ANSWER: 48"}
+{"instruction": "What is 17 times 6?", "output": "ANSWER: 102"}
+{"instruction": "What is the capital of Portugal?", "output": "ANSWER: Lisbon"}
+{"instruction": "What is the capital of Indonesia?", "output": "ANSWER: Jakarta"}
+{"instruction": "What is 6 times 3?", "output": "ANSWER: 18"}
+{"instruction": "What is 5 times 14?", "output": "ANSWER: 70"}
+{"instruction": "What is the capital of Chile?", "output": "ANSWER: Santiago"}
+{"instruction": "What is 6 times 17?", "output": "ANSWER: 102"}
+{"instruction": "What is 6 times 2?", "output": "ANSWER: 12"}
+{"instruction": "What is 18 times 5?", "output": "ANSWER: 90"}
+{"instruction": "What is 11 times 19?", "output": "ANSWER: 209"}
+{"instruction": "What is 18 times 3?", "output": "ANSWER: 54"}
+{"instruction": "What is 7 times 3?", "output": "ANSWER: 21"}
+{"instruction": "What is 14 times 8?", "output": "ANSWER: 112"}
+{"instruction": "What is the capital of India?", "output": "ANSWER: New Delhi"}
+{"instruction": "What is 7 times 4?", "output": "ANSWER: 28"}
+{"instruction": "What is 8 times 9?", "output": "ANSWER: 72"}
+{"instruction": "What is the capital of Sweden?", "output": "ANSWER: Stockholm"}
+{"instruction": "What is 16 times 14?", "output": "ANSWER: 224"}
+{"instruction": "What is the capital of Austria?", "output": "ANSWER: Vienna"}
+{"instruction": "What is 13 times 11?", "output": "ANSWER: 143"}
+{"instruction": "What is the capital of Japan?", "output": "ANSWER: Tokyo"}
+{"instruction": "What is 12 times 10?", "output": "ANSWER: 120"}
+{"instruction": "What is 6 times 5?", "output": "ANSWER: 30"}
+{"instruction": "What is 6 times 9?", "output": "ANSWER: 54"}
+{"instruction": "What is 5 times 13?", "output": "ANSWER: 65"}

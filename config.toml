@@ -1,0 +1,26 @@
+# ForgeBench runtime config (spec §1: config/secrets)
+port = 8330
+data_dir = "data"          # relative to repo root; holds forgebench.db + runs/
+gpu_min_free_mib = 2048    # below this -> warn + pause hook (GPU is shared with basalt serve)
+
+[gpu]
+# Shell commands run on demand; empty = no hook.
+# pause_command = "~/bin/basalt-stop"     # example: free the GPU before a run
+# resume_command = "~/bin/basalt-start"   # example: bring serve back after
+pause_command = ""
+resume_command = ""
+# Pin a CUDA device index; unset = pick the device with most free VRAM
+# (matters on Kaggle T4x2 — two ~15GB sm_75 devices). Env FORGEBENCH_GPU also works.
+# device_index = 0
+
+[defaults]
+# Training/bench defaults — POST /api/runs body overrides per run.
+lora_r = 16
+lora_alpha = 32
+lr = 2e-4
+epochs = 3
+max_seq_len = 2048
+eval_slice = 0.15          # held-out fraction (seeded split)
+max_new_tokens = 128       # bench generation cap per probe
+save_steps = 50            # checkpoint cadence inside an epoch
+seed = 42
