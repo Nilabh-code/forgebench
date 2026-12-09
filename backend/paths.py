@@ -55,18 +55,48 @@ def defaults() -> dict:
     return d
 
 
-def data_dir() -> Path:
-    """Data dir: $FORGEBENCH_DATA_DIR, else ./data relative to cwd.
+#: Kaggle kernel working dir — presence (or KAGGLE_USERNAME) marks Kaggle mode.
+KAGGLE_WORKING = Path("/kaggle/working")
 
-    Kaggle-friendly: no hardcoded home paths, kernels can point it at /kaggle/working.
+
+def platform() -> str:
+    """'kaggle' inside a Kaggle kernel (pooled free GPUs), else 'local'.
+
+    Detection: /kaggle/working exists, or KAGGLE_USERNAME is set (kernels
+    always export it). Nothing else in the backend branches on this — it
+    only picks the data dir and labels /api/health.
     """
-    import os
+    if KAGGLE_WORKING.is_dir() or os.environ.get("KAGGLE_USERNAME"):
+        return "kaggle"
+    return "local"
 
+
+def data_dir() -> Path:
+    """Data dir resolution order:
+
+    1. $FORGEBENCH_DATA_DIR (explicit override — also what `cli --out` sets)
+    2. Kaggle: /kaggle/working/forgebench-data (runs/, models/, datasets/)
+    3. config.toml `data_dir`, relative to cwd (repo-local ./data as specced)
+
+    Everything on disk (forgebench.db, runs/, adapters) hangs off this.
+    The HF cache keeps its default location on both platforms.
+    """
     env = os.environ.get("FORGEBENCH_DATA_DIR")
-    d = Path(env) if env else Path(load_config().get("data_dir", "data"))
-    if not d.is_absolute():
-        d = Path.cwd() / d
-    d.mkdir(parents=True, exist_ok=True)
+    if env:
+        d = Path(env).expanduser()
+    elif platform() == "kaggle":
+        d = KAGGLE_WORKING / "forgebench-data"
+    else:
+        d = Path(load_config().get("data_dir", "data"))
+        if not d.is_absolute():
+            d = Path.cwd() / d
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        if platform() == "kaggle" and not env:
+            for sub in ("runs", "models", "datasets"):
+                (d / sub).mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass  # unwritable outside a kernel (e.g. / on a PC) — still return the path
     return d
 
 

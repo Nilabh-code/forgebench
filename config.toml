@@ -5,10 +5,9 @@ gpu_min_free_mib = 2048    # below this -> warn + pause hook (GPU is shared with
 
 [gpu]
 # Shell commands run on demand; empty = no hook.
-# pause_command = "~/bin/basalt-stop"     # example: free the GPU before a run
-# resume_command = "~/bin/basalt-start"   # example: bring serve back after
-pause_command = ""
-resume_command = ""
+# This PC: basalt serve holds ~14GB of the 16GB — pause it around runs.
+pause_command = "basalt stop"
+resume_command = "basalt start"
 # Pin a CUDA device index; unset = pick the device with most free VRAM
 # (matters on Kaggle T4x2 — two ~15GB sm_75 devices). Env FORGEBENCH_GPU also works.
 # device_index = 0

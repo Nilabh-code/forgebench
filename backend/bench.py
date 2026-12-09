@@ -163,7 +163,7 @@ def render_probes(prompts: list[dict], tokenizer) -> list[str]:
         if p.get("text") is not None and p.get("row") is None:
             out.append(p["text"])
         elif p.get("row") is not None:
-            out.append(ds.render_prompt(p["row"], _spec_for(p), tokenizer))
+            out.append(ds.render_probe(p["row"], _spec_for(p), tokenizer))
         else:
             out.append(str(p.get("row") or ""))
     return out

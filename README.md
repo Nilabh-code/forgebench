@@ -49,8 +49,15 @@ self-contained `card.html` and a `loss.png` you can open anywhere.
 The engine is portable by design: zero hardcoded paths (`FORGEBENCH_DATA_DIR`),
 every config setting has a code default, multi-GPU aware (picks the freest
 device), capability-based bf16/fp16 (fp16 on Turing T4), batch auto-sized from
-free VRAM. The `kaggle/` kernel clones this repo, installs the stack, and runs
-`backend.cli` on a T4 — artifacts land in `/kaggle/working/outputs`.
+free VRAM.
+
+- **Batch kernel** — `kaggle/forgebench-kernel.ipynb` (+ `kernel-metadata.json`):
+  clones this repo, installs the stack, runs `backend.cli` on a T4; artifacts
+  land in `/kaggle/working/outputs`. Push with `kaggle kernels push -p kaggle/`.
+- **Dashboard notebook** — `notebooks/forgebench-kaggle.ipynb`: same engine plus
+  the full PAPER UI served on :8330 behind a free cloudflared tunnel.
+- `/kaggle/working` is ephemeral — output the data dir as a Kaggle dataset to
+  keep run history across sessions.
 
 ## Layout
 

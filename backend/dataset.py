@@ -202,6 +202,30 @@ def render_prompt(row: dict, spec: DatasetSpec, tokenizer=None) -> str:
     return txt
 
 
+def render_probe(row: dict, spec: DatasetSpec, tokenizer=None) -> str:
+    """One row -> GENERATION probe: user turn only, assistant left open.
+
+    Bench probes for eval rows that carry a reference: the model generates
+    the answer and containment scores it against `ref`. render_prompt()
+    bakes the answer into the input (add_generation_prompt=False), which
+    makes generation an instant EOS — empty output, zero containment.
+    """
+    if tokenizer is not None and getattr(tokenizer, "chat_template", None):
+        msgs = to_messages(row, spec)
+        if msgs:
+            trimmed = list(msgs)
+            while trimmed and trimmed[-1].get("role") == "assistant":
+                trimmed.pop()
+            if trimmed:
+                try:
+                    return tokenizer.apply_chat_template(
+                        trimmed, tokenize=False, add_generation_prompt=True
+                    )
+                except Exception:
+                    pass
+    return _row_text(row, spec.prompt_key)
+
+
 def render_response(row: dict, spec: DatasetSpec) -> str | None:
     if spec.response_key and row.get(spec.response_key) is not None:
         return str(row[spec.response_key])

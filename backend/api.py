@@ -106,12 +106,53 @@ def null_writer():
 async def health():
     from . import __version__
 
-    return {"ok": True, "version": __version__, "time": time.time()}
+    env: dict = {"platform": paths.platform()}
+    try:
+        import torch
+
+        env["torch_version"] = torch.__version__
+        if torch.cuda.is_available():
+            env["gpu_name"] = torch.cuda.get_device_name(0)
+    except Exception:
+        pass
+    return {"ok": True, "version": __version__, "time": time.time(), "env": env}
 
 
 @router.get("/gpu")
 async def get_gpu():
     return gpu.probe().to_dict()
+
+
+@router.get("/validate")
+async def validate(model: str = "", dataset: str = ""):
+    """Picker validation: model resolves? dataset loads + row count?"""
+    from . import dataset as ds, modelspec
+
+    out: dict = {}
+    if model.strip():
+        ms = modelspec.validate(model.strip())
+        out["model"] = {
+            "ok": ms.ok,
+            "kind": ms.kind,
+            "message": ms.error or f"{ms.kind}: {ms.resolved or ms.ref}",
+        }
+    if dataset.strip():
+        try:
+            dspec = ds.load(dataset.strip())
+            n = len(dspec.rows)
+            out["dataset"] = {
+                "ok": dspec.ok,
+                "rows": n if dspec.ok else None,
+                "message": dspec.error
+                or f"{n} rows · {'chat' if dspec.chat else 'text'} format",
+                "warn": "under 200 rows — small dataset"
+                if dspec.ok and n < 200
+                else None,
+            }
+        except Exception as e:  # noqa: BLE001 — picker must never 500
+            out["dataset"] = {"ok": False, "rows": None, "message": str(e),
+                              "warn": None}
+    return out
 
 
 # ---------------------------------------------------------------- runs CRUD
